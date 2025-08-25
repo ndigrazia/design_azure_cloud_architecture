@@ -1,0 +1,38 @@
+extract_functional_requirements_task:
+  description: >
+    Analyze the provided feature description, identify ambiguities, inconsistencies, or gaps in the description, and extract actionable requirements. 
+    Extract functional requirements.
+    Ensure the resulting document is clear and eliminates any uncertainties from the original description.
+    Here is the description of the feature: {description}
+  expected_output: >
+    A structured requirements document with clearly defined functional requirements_document.
+  output_file: output/functional_requirements.md
+  agent: functional_requirements_analyst
+  
+extract_non_functional_requirements_task:
+  description: >
+    Analyze the provided feature description, identify ambiguities, inconsistencies, or gaps in the description, and extract actionable requirements. 
+    Extract non-functional requirements.
+    Ensure the resulting document is clear and eliminates any uncertainties from the original description.  
+    Here is the description of the feature: {description}
+    Please use the functional requirements extracted in the extract_functional_requirements_task as context.
+  expected_output: >
+    A structured requirements document with clearly defined non-functional requirements_document.
+  output_file: output/non_functional_requirements.md
+  agent: non_functional_requirements_analyst
+  context: 
+    - extract_functional_requirements_task
+  
+integrate_requirements_task:
+  description: >
+    Integrate the functional and non-functional requirements extracted from the feature description into a comprehensive requirements document.
+    Ensure that the document is well-structured, clear, and free of ambiguities.
+    Here is the description of the feature: {description}
+    Please use the functional and non-functional requirements extracted as context.
+  expected_output: >
+    A comprehensive and well-structured requirements document that includes both functional and non-functional requirements.
+  output_file: output/requirements.json
+  agent: requirements_integrator
+  context: 
+    - extract_functional_requirements_task
+    - extract_non_functional_requirements_task
